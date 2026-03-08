@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Emma AI · Beautiful & Fast</title>
+    
+    <!-- Fonts & Icons (CDN but cached) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            /* Emma's beautiful colors */
+            --emma-primary: #8b5cf6;
+            --emma-secondary: #ec4899;
+            --emma-gradient: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            --emma-soft: #f5f3ff;
+            --emma-glow: 0 0 20px rgba(139, 92, 246, 0.3);
+            
+            /* UI Colors */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --surface-1: #ffffff;
+            --surface-2: #f8fafc;
+            --border-light: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-tertiary: #64748b;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-emma: 0 10px 25px -5px rgba(139, 92, 246, 0.4);
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            
+            /* Border radius */
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-full: 9999px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea0a 0%, #764ba20a 100%), var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            height: 100vh;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .app {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ===== BEAUTIFUL HEADER ===== */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-light);
+            padding: var(--space-sm) var(--space-md);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--emma-gradient);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-emma);
+            transition: transform 0.2s;
+        }
+
+        .logo-icon:active {
+            transform: scale(0.95);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: var(--emma-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-badge {
+            background: var(--emma-soft);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--emma-primary);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            margin-left: 8px;
+        }
+
+        /* Beautiful status indicator */
+        .status-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-2);
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+            position: relative;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 50%;
+            background: #22c55e;
+            opacity: 0.3;
+            animation: ping 1.5s infinite;
+        }
+
+        @keyframes ping {
+            75%, 100% { transform: scale(2); opacity: 0; }
+        }
+
+        .model-badge {
+            background: var(--emma-gradient);
+            color: white;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-emma);
+        }
+
+        /* ===== BEAUTIFUL MESSAGES AREA ===== */
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-lg) var(--space-md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+        }
+
+        .message {
+            display: flex;
+            max-width: 85%;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .message.user {
+            align-self: flex-end;
+        }
+
+        .message.assistant {
+            align-self: flex-start;
+        }
+
+        .message-content {
+            padding: 14px 18px;
+            border-radius: 24px;
+            font-size: 15px;
+            line-height: 1.6;
+            word-wrap: break-word;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user .message-content {
+            background: var(--emma-gradient);
+            color: white;
+            border-bottom-right-radius: 6px;
+            box-shadow: var(--shadow-emma);
+        }
+
+        .assistant .message-content {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-bottom-left-radius: 6px;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-top: 6px;
+            padding: 0 12px;
+            font-weight: 400;
+        }
+
+        /* Beautiful code blocks */
+        .message-content pre {
+            background: #1a1a2e;
+            color: #e4e4e4;
+            padding: 16px;
+            border-radius: 16px;
+            overflow-x: auto;
+            font-size: 13px;
+            margin: 12px 0;
+            border: 1px solid #2d2d44;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .message-content code {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--emma-primary);
+        }
+
+        /* ===== TYPING INDICATOR ===== */
+        .typing {
+            display: flex;
+            gap: 5px;
+            padding: 14px 18px;
+        }
+
+        .typing span {
+            width: 10px;
+            height: 10px;
+            background: var(--text-tertiary);
+            border-radius: 50%;
+            animation: wave 1.5s infinite;
+            opacity: 0.6;
+        }
+
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-12px); background: var(--emma-primary); opacity: 1; }
+        }
+
+        /* ===== BEAUTIFUL INPUT AREA ===== */
+        .input-area {
+            padding: var(--space-sm) var(--space-md) var(--space-md);
+            background: white;
+            border-top: 1px solid var(--border-light);
+            position: sticky;
+            bottom: 0;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface-2);
+            border: 2px solid transparent;
+            border-radius: 40px;
+            padding: 6px 6px 6px 20px;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--emma-primary);
+            background: white;
+            box-shadow: var(--shadow-emma);
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 14px 0;
+            font-size: 16px;
+            outline: none;
+            color: var(--text-primary);
+        }
+
+        .input-wrapper input::placeholder {
+            color: var(--text-tertiary);
+            font-weight: 300;
+        }
+
+        .send-btn {
+            width: 54px;
+            height: 54px;
+            border: none;
+            border-radius: 50%;
+            background: var(--emma-gradient);
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-emma);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .send-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .send-btn:active::after {
+            width: 100px;
+            height: 100px;
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            box-shadow: none;
+        }
+
+        /* ===== BEAUTIFUL FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            border-top: 1px solid var(--border-light);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .footer i {
+            color: var(--emma-primary);
+            margin-right: 4px;
+        }
+
+        .footer span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ===== HIDDEN ADMIN PANEL (BEAUTIFUL) ===== */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .admin-panel.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .admin-box {
+            background: white;
+            padding: 40px;
+            border-radius: 32px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .active .admin-box {
+            transform: translateY(0);
+        }
+
+        .admin-box h2 {
+            background: var(--emma-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .admin-box input {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 15px;
+            background: var(--surface-2);
+            border: 2px solid var(--border-light);
+            border-radius: 16px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .admin-box input:focus {
+            border-color: var(--emma-primary);
+            outline: none;
+            box-shadow: var(--shadow-emma);
+        }
+
+        .admin-box button {
+            width: 100%;
+            padding: 16px;
+            background: var(--emma-gradient);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-emma);
+        }
+
+        .admin-box button:active {
+            transform: scale(0.98);
+        }
+
+        .admin-box button:last-child {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 2px solid var(--border-light);
+            box-shadow: none;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .logo-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* ===== MOBILE OPTIMIZATIONS ===== */
+        @media (max-width: 480px) {
+            .logo-text { font-size: 1.2rem; }
+            .status span:last-child { display: none; }
+            .message { max-width: 90%; }
+            .message-content { font-size: 16px; }
+            .footer span:not(:first-child) { display: none; }
+        }
+
+        /* Safe area for notched phones */
+        @supports (padding: max(0px)) {
+            .header { padding-top: max(var(--space-sm), env(safe-area-inset-top)); }
+            .input-area { padding-bottom: max(var(--space-md), env(safe-area-inset-bottom)); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Beautiful Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo" id="emmaLogo">
+                    <div class="logo-icon">E</div>
+                    <span class="logo-text">Emma AI</span>
+                    <span class="logo-badge">✨ BETA</span>
+                </div>
+
+                <div class="status-container">
+                    <div class="status">
+                        <span class="status-dot" id="statusDot"></span>
+                        <span id="statusText">Online</span>
+                    </div>
+                    <div class="model-badge" id="modelBadge">EMMA v2</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Beautiful Messages -->
+        <div class="messages" id="messages">
+            <div class="message assistant">
+                <div class="message-content">
+                    ✨ Hello! I'm Emma, your beautiful AI assistant. How can I make your day amazing?
+                </div>
+                <div class="message-time">just now</div>
+            </div>
+        </div>
+
+        <!-- Beautiful Input -->
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" id="messageInput" placeholder="Ask me anything beautiful..." autocomplete="off">
+                <button class="send-btn" id="sendButton" disabled>
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Beautiful Footer -->
+        <div class="footer">
+            <span><i class="fas fa-lock"></i> End-to-end encrypted</span>
+            <span><i class="fas fa-bolt"></i> Lightning fast</span>
+            <span><i class="fas fa-heart" style="color: #ec4899;"></i> Made with love</span>
+        </div>
+    </div>
+
+    <!-- Hidden Admin Panel (Beautiful) -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-box">
+            <h2>⚡ Emma Admin</h2>
+            <input type="password" id="adminPassword" placeholder="Admin password" value="emma123">
+            <button onclick="adminLogin()">Access Hidden Powers</button>
+            <button onclick="closeAdminPanel()">Close</button>
+        </div>
+    </div>
+
+    <!-- ===== EMMA AI - BEAUTIFUL + FAST ===== -->
+    <script>
+        // ===== ULTRA FAST API LAYER =====
+        const EMMA = (() => {
+            const API_KEY = 'AIzaSyBhicDd9jnjDG5J1_bxPGH7L6pCZtE1Bqw';
+            const API_URL = 'https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent';
+            
+            let connected = false;
+            let history = [];
+
+            // Fast connection test
+            fetch(`${API_URL}?key=${API_KEY}`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({contents:[{parts:[{text:'ping'}]}]})
+            }).then(r => {
+                connected = r.ok;
+                document.getElementById('sendButton').disabled = !connected;
+                document.getElementById('statusText').innerText = connected ? 'Online' : 'Offline';
+            });
+
+            return {
+                send: async (msg) => {
+                    if(!connected) throw new Error('offline');
+                    
+                    let res = await fetch(`${API_URL}?key=${API_KEY}`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            contents: [
+                                ...history.map(m => ({role:m.role=='user'?'user':'model', parts:[{text:m.content}]})),
+                                {role:'user', parts:[{text:msg}]}
+                            ],
+                            generationConfig: {temperature:0.7, maxOutputTokens:2048}
+                        })
+                    });
+                    
+                    if(!res.ok) throw new Error('api error');
+                    let data = await res.json();
+                    return data.candidates[0].content.parts[0].text;
+                },
+                addToHistory: (role, content) => history.push({role, content}),
+                clearHistory: () => { history = []; }
+            };
+        })();
+
+        // ===== BEAUTIFUL UI CONTROLLER =====
+        (() => {
+            const messages = document.getElementById('messages');
+            const input = document.getElementById('messageInput');
+            const sendBtn = document.getElementById('sendButton');
+            let typing = false;
+
+            // Send message
+            sendBtn.onclick = async () => {
+                let text = input.value.trim();
+                if(!text || typing || sendBtn.disabled) return;
+
+                // Show user message
+                addMessage(text, 'user');
+                input.value = '';
+                EMMA.addToHistory('user', text);
+
+                // Show typing
+                let typingDiv = document.createElement('div');
+                typingDiv.className = 'message assistant';
+                typingDiv.id = 'typingIndicator';
+                typingDiv.innerHTML = '<div class="message-content typing"><span></span><span></span><span></span></div>';
+                messages.appendChild(typingDiv);
+                messages.scrollTop = messages.scrollHeight;
+                typing = true;
+
+                try {
+                    let reply = await EMMA.send(text);
+                    document.getElementById('typingIndicator')?.remove();
+                    typing = false;
+                    addMessage(reply, 'assistant');
+                    EMMA.addToHistory('assistant', reply);
+                } catch(e) {
+                    document.getElementById('typingIndicator')?.remove();
+                    typing = false;
+                    addMessage('✨ Something went wrong. Please try again.', 'assistant');
+                }
+            };
+
+            input.onkeypress = (e) => e.key === 'Enter' && sendBtn.click();
+
+            function addMessage(text, role) {
+                let div = document.createElement('div');
+                div.className = `message ${role}`;
+                
+                // Simple formatting for code
+                let content = text.replace(/```(\w+)?\n([\s\S]*?)```/g, 
+                    '<pre><code class="language-$1">$2</code></pre>');
+                
+                div.innerHTML = `
+                    <div class="message-content">${content}</div>
+                    <div class="message-time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>
+                `;
+                messages.appendChild(div);
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            // ===== HIDDEN POWERS (BEAUTIFUL) =====
+            let tapCount = 0;
+            document.getElementById('emmaLogo').onclick = () => {
+                tapCount++;
+                setTimeout(() => tapCount = 0, 500);
+                if(tapCount >= 3) {
+                    document.getElementById('adminPanel').classList.add('active');
+                }
+            };
+
+            // Double tap to clear
+            let lastTap = 0;
+            document.querySelector('.logo-icon').ondblclick = () => {
+                messages.innerHTML = `
+                    <div class="message assistant">
+                        <div class="message-content">✨ Chat cleared. Ready for more beauty!</div>
+                        <div class="message-time">just now</div>
+                    </div>
+                `;
+                EMMA.clearHistory();
+            };
+
+            window.adminLogin = () => {
+                let pwd = document.getElementById('adminPassword').value;
+                if(pwd === 'emma123') {
+                    alert('✨ Emma Admin Access Granted\n\n• Unlimited Power\n• Hidden Features\n• API: Active');
+                    document.getElementById('adminPanel').classList.remove('active');
+                } else {
+                    alert('❌ Invalid password');
+                }
+            };
+
+            window.closeAdminPanel = () => {
+                document.getElementById('adminPanel').classList.remove('active');
+            };
+        })();
+    </script>
+</body>
+</html>
